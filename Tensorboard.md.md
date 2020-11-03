@@ -14,7 +14,7 @@ This might be slow if one uses ssh connection.
 
 In this case, one can create tar.gz file of the directory by `tar -zcvf` command and download it to your personal laptop.
 
-## Running tensorbaord directly from remote server over ssh:
+## Running tensorboard directly from remote server over ssh:
 
 On your PC, open a new terminal and type:
 ```
