@@ -4,7 +4,7 @@
 
 [Package description and usage](Package-Description)
 
-[Use of Tensor Board](TensorBoard)
+[Use of Tensor Board](Tensorboard)
 
 [Validation](Validation)
 
