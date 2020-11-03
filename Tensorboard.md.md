@@ -14,6 +14,16 @@ This might be slow if one uses ssh connection.
 
 In this case, one can create tar.gz file of the directory by `tar -zcvf` command and download it to your personal laptop.
 
+## On your PC:
+
+After downloading:
+```
+tar -zxvf [file_name]
+tensorboard --logdir [directory_name]
+```
+
+Copy and paste to your web browser the TensorBoard link provided by the last command. GUI will appear and one can play with it.
+
 ## Running tensorboard directly from remote server over ssh:
 
 On your PC, open a new terminal and type:
@@ -32,13 +42,3 @@ Finally, on your PC, open a web browser and type the following address in the se
 ```
 http://localhost:local_machine_port_number/
 ```
-
-## On your PC:
-
-After downloading:
-```
-tar -zxvf [file_name]
-tensorboard --logdir [directory_name]
-```
-
-Copy and paste to your web browser the TensorBoard link provided by the last command. GUI will appear and one can play with it.
