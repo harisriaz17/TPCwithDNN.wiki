@@ -2,20 +2,20 @@
 This is a multi output regression prblem, thus we can only train/evaluate our models using **regression** losses/metrics.
 
 With _tf.keras_ we have the option of using the following built in losses/metrics:
-⋅⋅* Accuracy
-⋅⋅* RootMeanSquaredError
-⋅⋅* MeanAbsoluteError
-⋅⋅* MeanAbsolutePercentageError
-⋅⋅* MeanSquaredError
-..* MeanSquaredLogarithmicError
-⋅⋅* CategoricalHinge
-⋅⋅* CosineSimilarity
-⋅⋅* KLDivergence
-⋅⋅* LogCoshError
+- Accuracy
+- RootMeanSquaredError
+- MeanAbsoluteError
+- MeanAbsolutePercentageError
+- MeanSquaredError
+- MeanSquaredLogarithmicError
+- CategoricalHinge
+- CosineSimilarity
+- KLDivergence
+- LogCoshError
 
 A possible strategy for selecting a set of metrics which can objectively measure a model's performance could be as follows:
-⋅⋅* Plot training and validation error curves of the default DNN model in tensorboard **_for all of the above metrics_**
-..* Select a subset of metrics which are not being minimized to a sufficient degree (relative to others). The idea is to correspond the poor performance of the model with the relevant metric values. Metrics which are already converging to a very low value are not useful and can be discarded. 
+- Plot training and validation error curves of the default DNN model in tensorboard **_for all of the above metrics_**
+- Select a subset of metrics which are not being minimized to a sufficient degree (relative to others). The idea is to correspond the poor performance of the model with the relevant metric values. Metrics which are already converging to a very low value are not useful and can be discarded. 
 
 
 Using the above strategy, we have candidate 5 metrics as follows: `RootMeanSquaredError`, `MeanAbsoluteError`, `MeanAbsolutePercentageError`, `MeanSquaredError` and `CategoricalHinge`.
@@ -31,7 +31,7 @@ Training default DNN with RMSE as loss function:
 
 Training default DNN with MAE as loss function:
 
-![alt text](images/mae_vs_all "Minimizing MAE")
+![alt text](images/mae_vs_all.png "Minimizing MAE")
 
 
 Training default DNN with MSE as loss function:
