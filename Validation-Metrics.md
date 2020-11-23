@@ -25,17 +25,17 @@ _Model A_ will be objectively better than _Model B_ if _Model A_ manages to mini
 
 Here's an example of the plots we obtain when setting each of these metrics (excluding `MeanAbsolutePercentageError`) as our loss function (orange line is train curve, blue line is validation curve):
 
-RMSE loss:
+- RMSE loss:
 
 ![alt text](images/rmse_vs_all.png "Minimizing RMSE")
 
 
-MAE loss:
+- MAE loss:
 
 ![alt text](images/mae_vs_all.png "Minimizing MAE")
 
 
-MSE loss:
+- MSE loss:
 
 ![alt text](images/mse_vs_all.png "Minimizing MSE")
 
