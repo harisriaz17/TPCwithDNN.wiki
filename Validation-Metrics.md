@@ -8,7 +8,6 @@ With _tf.keras_ we have the option of using the following built in losses/metric
 - [MeanAbsolutePercentageError](https://www.tensorflow.org/api_docs/python/tf/keras/metrics/MeanAbsolutePercentageError)
 - [MeanSquaredError](https://www.tensorflow.org/api_docs/python/tf/keras/metrics/MeanSquaredError)
 - [MeanSquaredLogarithmicError](https://www.tensorflow.org/api_docs/python/tf/keras/metrics/MeanSquaredLogarithmicError)
-- [CategoricalHinge](https://www.tensorflow.org/api_docs/python/tf/keras/metrics/CategoricalHinge)
 - [CosineSimilarity](https://www.tensorflow.org/api_docs/python/tf/keras/metrics/CosineSimilarity)
 - [KLDivergence](https://www.tensorflow.org/api_docs/python/tf/keras/metrics/KLDivergence)
 - [LogCoshError](https://www.tensorflow.org/api_docs/python/tf/keras/metrics/LogCoshError)
@@ -18,13 +17,13 @@ A possible strategy for selecting a set of metrics which can objectively measure
 - Select a subset of metrics which are not being minimized to a sufficient degree (relative to others). The idea is to correspond the poor performance of the default model with the relevant metric values. Metrics which are already converging to a very low value are not useful and can be discarded. 
 
 
-Using the above strategy, we have 5 candidate metrics as follows: `RootMeanSquaredError`, `MeanAbsoluteError`, `MeanAbsolutePercentageError`, `MeanSquaredError` and `CategoricalHinge`.
+Using the above strategy, we have four candidate metrics as follows: `RootMeanSquaredError`, `MeanAbsoluteError`, `MeanAbsolutePercentageError`, and `MeanSquaredError`.
 
-We can now set any one of these 5 metrics as our loss function whilst also tracking the values of the other four in tensorboard. 
+We can now set any one of these four metrics as our loss function whilst also tracking the values of the other three in tensorboard. 
 
 _Model A_ will be objectively better than _Model B_ if _Model A_ manages to minimize a majority of these metrics better than _Model B_. 
 
-Here's an example of the plots we obtain when setting each of these metrics (excluding MAPE and categorical hinge) as our loss function, one by one (orange curve is train, blue is validation):
+Here's an example of the plots we obtain when setting each of these metrics (excluding `MeanAbsolutePercentageError`) as our loss function (orange line is train curve, blue line is validation curve):
 
 RMSE loss:
 
@@ -42,7 +41,7 @@ MSE loss:
 
 The above plots suggest that `RootMeanSquaredError`, `MeanAbsoluteError` and `MeanSquaredError` are all good options for the loss function.
 
-Overall, it is recommended to set any one of these 3 options as the loss whilst also simultaneously checking the curves of the other 4 metrics (MAPE and categorical hinge included) in tensorboard.
+Overall, it is recommended to set any one of these three options as the loss whilst also simultaneously checking the curves of the other three metrics (including `MeanAbsolutePercentageError`) in tensorboard.
 
 - `RootMeanSquaredError` or `MeanSquaredError` is a good & popular choice when we want to minimize the average error. 
 - `MeanAbsoluteError` is a good choice when we want to optimize the median error i.e. there should be as many positive errors as there are negative errors.
@@ -58,4 +57,4 @@ Overall, it is recommended to set any one of these 3 options as the loss whilst 
 
 ![alt text](images/validation_curves_comparison.png "Comparison of validation curves")
 
-As we can see from the above plots, an objectively better model will be produce lower error curves across a majority of the aforementioned 5 metrics. Since different metrics measure errors differently, some will be minimized to a greater degree than others and thus show much starker differences in a comparison.
+As we can see from the above plots, an objectively better model will be produce lower error curves across a majority of the aforementioned four metrics. Since different metrics measure errors differently, some will be minimized to a greater degree than others and thus show much starker differences in a comparison.
