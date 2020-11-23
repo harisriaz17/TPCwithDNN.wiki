@@ -24,7 +24,7 @@ We can now set any one of these 5 metrics as our loss function whilst also track
 
 _Model A_ will be objectively better than _Model B_ if _Model A_ manages to minimize a majority of these metrics better than _Model B_. 
 
-Here's an example of the plots we obtain when setting each of these metrics (excluding MAPE and categorical hinge) as our loss function, one by one:
+Here's an example of the plots we obtain when setting each of these metrics (excluding MAPE and categorical hinge) as our loss function, one by one (orange curve is train, blue is validation):
 
 RMSE loss:
 
@@ -47,21 +47,15 @@ Overall, it is recommended to set any one of these 3 options as the loss whilst 
 - `RootMeanSquaredError` or `MeanSquaredError` is a good & popular choice when we want to minimize the average error. 
 - `MeanAbsoluteError` is a good choice when we want to optimize the median error i.e. there should be as many positive errors as there are negative errors.
 
----
 
-## Example of aforementioned validation strategy:
+## Example of validation strategy:
 
-Comparing default UNet model trained on 900 events against the same model trained on 4000 events using RMSE loss:
-![alt text](images/comparison.png "Comparison of two models using validation strategy")
+- Comparing train curves of default UNet model trained on 900 events (orange) against the same model trained on 4000 events (red) using RMSE loss:
 
+![alt text](images/train_curves_comparison.png "Comparison of train curves")
 
+- Comparing validation curves of default UNet model trained on 900 events (dark blue) against the same model trained on 4000 events (light blue) using RMSE loss:
 
+![alt text](images/validation_curves_comparison.png "Comparison of validation curves")
 
-
-
-
-
-
-
-
-
+As we can see from the above plots, an objectively better model will be produce lower error curves across a majority of the aforementioned 5 metrics. Since different metrics measure errors differently, some will be minimized to a greater degree than others and thus show much starker differences in a comparison.
