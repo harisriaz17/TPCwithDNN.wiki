@@ -2,16 +2,16 @@
 This is a multi output regression problem, thus we can only train/evaluate our models using **regression** losses/metrics.
 
 With _tf.keras_ we have the option of using the following built in losses/metrics:
-- Accuracy
-- RootMeanSquaredError
-- MeanAbsoluteError
-- MeanAbsolutePercentageError
-- MeanSquaredError
-- MeanSquaredLogarithmicError
-- CategoricalHinge
-- CosineSimilarity
-- KLDivergence
-- LogCoshError
+- [Accuracy](https://www.tensorflow.org/api_docs/python/tf/keras/metrics/Accuracy)
+- [RootMeanSquaredError](https://www.tensorflow.org/api_docs/python/tf/keras/metrics/RootMeanSquaredError)
+- [MeanAbsoluteError](https://www.tensorflow.org/api_docs/python/tf/keras/metrics/MeanAbsoluteError)
+- [MeanAbsolutePercentageError](https://www.tensorflow.org/api_docs/python/tf/keras/metrics/MeanAbsolutePercentageError)
+- [MeanSquaredError](https://www.tensorflow.org/api_docs/python/tf/keras/metrics/MeanSquaredError)
+- [MeanSquaredLogarithmicError](https://www.tensorflow.org/api_docs/python/tf/keras/metrics/MeanSquaredLogarithmicError)
+- [CategoricalHinge](https://www.tensorflow.org/api_docs/python/tf/keras/metrics/CategoricalHinge)
+- [CosineSimilarity](https://www.tensorflow.org/api_docs/python/tf/keras/metrics/CosineSimilarity)
+- [KLDivergence](https://www.tensorflow.org/api_docs/python/tf/keras/metrics/KLDivergence)
+- [LogCoshError](https://www.tensorflow.org/api_docs/python/tf/keras/metrics/LogCoshError)
 
 A possible strategy for selecting a set of metrics which can objectively measure a model's performance could be as follows:
 - Plot training and validation error curves of the default DNN model in tensorboard **_for all of the above metrics_**.
